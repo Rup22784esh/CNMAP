@@ -1,809 +1,487 @@
-from tkinter import *
-from PIL import Image, ImageTk
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+===================================================================
+⚡ CNMAP Pro v2.6 - Advanced Network Reconnaissance Suite
+-------------------------------------------------------------------
+Original Author: Nepalese-Noob
+Enhanced & Redesigned with AI Assistance
+===================================================================
+"""
+
+import os
+import sys
+import time
+import shutil
+import threading
 import subprocess
-def heartbleed(): #nmap -sV -p 443 --script=ssl-heartbleed $webip
-	
-	print("You Can Learn More About HeartBleed Attack Or SSL HeartBleed Vulnerability")
-	print("https://heartbleed.com")
-	print("don't Worry Its Safe.Not Believeing Use VPN Hackers Style......")
-	print("✓")
-	six=s.get()
-	five=("--script=ssl-heartbleed")
-	four=("443")
-	three=("-p")
-	two=("-sV")
-	one=("nmap")
-	nmap=one,two,three,four,five,six
-	print("your script is:" ,nmap)
-	subprocess.call(nmap)
-def printt():
-	
-	print(s.get())
+import tkinter as tk
+from tkinter import ttk, messagebox, filedialog, scrolledtext
+from PIL import Image, ImageTk
 
-def ExploitingVunerabilities():
-	pass
-def VulnerabilityScanning():
-	def startvuln():
-		three=s.get()
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three
-		print("your script is:" ,nmap)
-		
-		subprocess.call(nmap)
-		pass
-	def vpo():
-		four=s.get()
-		three=("-T0")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	def vp():
-		four=s.get()
-		three=p.get()
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	def vv(): 
-		four=s.get()
-		three=("-sV")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	def vs():
-		four=s.get()
-		three=("-T1")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)		
-	def vpolit():
-		four=s.get()
-		three=("-T2")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	def vin(): 
-		four=s.get()
-		three=("-T5")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)		
-	def vag():
-		four=s.get()
-		three=("-T4")
-		two=("--script=vuln")
-		one=("nmap")
-		nmap=one,two,three,four
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	def combo():
-		four=st.get()
-		five=s.get()
-		three=varbo.get()
-		two=("--script=vuln")
-		one=("nmap")
-		zero=("sudo")
-		nmap=zero,one,two,three,four,five
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)	
-	vuln= Tk()
-	vuln.title("choose one and lets have coffee..")
-	Vulnscan = Button(vuln, text = "Vulnscan" , command = startvuln).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Paranoid Scan " , command = vpo).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Portscan" , command =vp).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Version Scan" , command =vv).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Sneaky Scan" , command = vs).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Polite Scan" , command = vpolit).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Insane Scan" , command = vin).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Aggressive Scan" , command = vag).grid()
-	Vulnscan = Button(vuln, text = "Vulnscan + Verbosity Scan + ScanType + Timing Options " , command = combo).grid()
-	vuln.mainloop()
-	pass
-def scriptscanner():
-	pass
-def about():
-	rootabout=Tk()
-	rootabout.geometry("1300x100+300+720")
-	rootabout.title("Itni jaldi kya hai, abhi to mene start kiya he, (keep following...)")
-	label = Label(rootabout,text='''This Script Is Based On python Tkinter Tool Or Script Which Will Use Nmap Switches and All The Possible and Always used Combinations,of Switches and Scanning Types for Evasion,Penetration,Aggressive etc...
-	This Tool is The Automation of Nmap -> Custom Nmap (cnmap)
-	if You Are Facing Problem We Are Making Tutorial on our group (dark hackers)
-	You Can Contact Us on +977-9809642422
-	bash script is also available by hawkhacker:
-	the bash tool clone script is:
-	git clone https://github.com/HawkHackers900/cnmap
-	Enjoy''').pack()
-	rootabout.mainloop()
-	pass	
-def guide():
-	def basic():
-		basic = Tk()
-		basic.title("[1]Basic Syntax")
-		label= Label(basic,text='''
-		
-[1]Basic Syntax
-Enter Options Only
-nmap [ScanTypes] [Options] [Target]''').grid()
-		basic.mainloop()
-	def Target():
-		basic = Tk()
-		basic.title("[2]Target Specification")
-		label= Label(basic,text='''
-[2]Target Specification
-This is Just Like a Manual Guide
-IPv4:127.0.0.1
-IPv6:ABCD:CCDD::FF%eth0
-Hostname:www.example.com
-Ip address ranging 192.168.0-255.0-255
-CIBR Blocks: 192.168.20.12/56 This Will Scan untill last number be 56
-if you want to scan A Big List Use this switch
-nmap -iL (filename) here -iL stand for list''').grid()
-		basic.mainloop()
-	def port():
-			basic = Tk()
-			basic.title("[3]Target Port")
-			label= Label(basic,text='''
-[3]Target Port
--F Scan 100 Most Popular Ports
--p<port-1> -> <port-2> Specific port Ranges
--r Scan Linear
---top-ports <n> Scan Most Popular Ports for open ports and Filtered ports
--p <Specific ports>''').grid()
-		
-	def probing():
-			basic = Tk()
-			basic.title("[4]Probing Options")
-			label= Label(basic,text='''
-[4]Probing Options
-Probing Options Guide In Nmap
--Pn Condiders All Host are up
--PB Default Probes For (TCP 80 ICMP)
--Ps <Portlist>
--Pe ICMP request
--Pp Timestamp Request
--Pm ICMP Netmask''').grid()
-	def scan():
-			basic = Tk()
-			basic.title("[5]Scan Types")
-			label= Label(basic,text='''
-[5]Scan Types
-Scanning Types Guide
--sn Probe Scan
--sS SYN Scan First Handshake
--sT TCP Scan
--sU UDP Scan
--sV Version Scan For Servers
--O Operating System Detection Of The Service or Server
---scanflags Scan For Flag in CTF''').grid()
+# --- Dark Theme Palette ---
+DARK_BG      = "#0f172a"  # Deep slate background
+PANEL_BG     = "#1e293b"  # Card background
+PANEL_CARD   = "#334155"  # Dark accent container
+BORDER_COLOR = "#475569"  # Card borders
+TEXT_MAIN    = "#f8fafc"  # Primary white text
+TEXT_MUTED   = "#94a3b8"  # Slate text
 
-	def timing():
-			basic = Tk()
-			basic.title("[6]Timing Options")
-			label= Label(basic,text='''
-[6]Timing Options
-Timing Options Guide
--T0 (paranoid Scan) Very Slow Scan for IDS Evasions
--T1 (Quite Slow) IDS Evasion
--T2 (Polite Scan) 10 Times Slower But effective to infiltrate network and Servers
--T3 (Default Scan) mention or Not Doesnt matter is Normal
--T4 (Aggressive) Fast Scan May Overwhelm Target and Sometimes Server detect and Blocks
--T5 (Insane Scan) Very Resource Consuming
--vv 1 -> 4 Verbosity Scan As You Decrease Time The More You Get Caught and Blocked''').grid()
-	def output():
-			basic = Tk()
-			basic.title("[7]Output Formats")
-			label= Label(basic,text='''
-[7]Output Formats
-Output Formats and Methods Guide For Nmap
--oN Standard Output
--oG Grappable Format
--oX XML format
--oA (Grappable XML txt etc)''').grid()
+ACCENT_CYAN   = "#0ea5e9" # Primary Cyan
+ACCENT_GREEN  = "#10b981" # Emerald Green
+ACCENT_PURPLE = "#8b5cf6" # Violet Accent
+ACCENT_RED    = "#ef4444" # Danger Red
+ACCENT_AMBER  = "#f59e0b" # Warning Amber
+
+CONSOLE_BG    = "#020617" # Slate 950 Terminal
+CONSOLE_FG    = "#38bdf8" # Cyber Sky Terminal Text
+
+class CNMAPApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("⚡ CNMAP Pro v2.6 - Advanced Network Reconnaissance Suite")
+        self.root.geometry("1180x780")
+        self.root.minsize(920, 620)
+        self.root.configure(bg=DARK_BG)
+
+        self.current_process = None
+        self.scan_start_time = None
+        self.is_scanning = False
+
+        self._setup_styles()
+        self._build_header()
+        self._build_main_layout()
+        self._build_statusbar()
+
+        self._check_nmap_installation()
+
+    def _setup_styles(self):
+        style = ttk.Style()
+        style.theme_use('default')
+
+        style.configure('TFrame', background=DARK_BG)
+        style.configure('Panel.TFrame', background=PANEL_BG, relief='flat')
+        style.configure('Card.TFrame', background=PANEL_CARD, relief='flat')
+
+        style.configure('TLabel', background=DARK_BG, foreground=TEXT_MAIN, font=('Segoe UI', 10))
+        style.configure('Header.TLabel', background=DARK_BG, foreground=ACCENT_CYAN, font=('Segoe UI', 18, 'bold'))
+        style.configure('SubHeader.TLabel', background=DARK_BG, foreground=TEXT_MUTED, font=('Segoe UI', 9))
+
+        style.configure('TEntry', fieldbackground=CONSOLE_BG, foreground=TEXT_MAIN, insertcolor=TEXT_MAIN, borderwidth=1)
+        style.configure('TCombobox', fieldbackground=CONSOLE_BG, background=PANEL_CARD, foreground=TEXT_MAIN)
+
+    def _build_header(self):
+        header_frame = tk.Frame(self.root, bg=DARK_BG, pady=10, padx=15)
+        header_frame.pack(fill='x')
+
+        title_box = tk.Frame(header_frame, bg=DARK_BG)
+        title_box.pack(side='left')
+
+        lbl_title = tk.Label(title_box, text="⚡ CNMAP Pro v2.6", font=('Segoe UI', 20, 'bold'), bg=DARK_BG, fg=ACCENT_CYAN)
+        lbl_title.pack(anchor='w')
+
+        lbl_sub = tk.Label(title_box, text="Advanced Network Reconnaissance & Port Scanner | Created by Nepalese-Noob", font=('Segoe UI', 9, 'italic'), bg=DARK_BG, fg=TEXT_MUTED)
+        lbl_sub.pack(anchor='w')
+
+        btn_box = tk.Frame(header_frame, bg=DARK_BG)
+        btn_box.pack(side='right', pady=5)
+
+        btn_guide = tk.Button(btn_box, text="📖 Scan Guide", font=('Segoe UI', 9, 'bold'), bg=PANEL_BG, fg=ACCENT_CYAN, activebackground=PANEL_CARD, activeforeground=TEXT_MAIN, bd=1, relief='solid', padx=10, pady=4, cursor='hand2', command=self.show_guide)
+        btn_guide.pack(side='left', padx=4)
+
+        btn_about = tk.Button(btn_box, text="ℹ️ About", font=('Segoe UI', 9, 'bold'), bg=PANEL_BG, fg=ACCENT_PURPLE, activebackground=PANEL_CARD, activeforeground=TEXT_MAIN, bd=1, relief='solid', padx=10, pady=4, cursor='hand2', command=self.show_about)
+        btn_about.pack(side='left', padx=4)
+
+    def _build_main_layout(self):
+        main_container = tk.Frame(self.root, bg=DARK_BG, padx=15, pady=5)
+        main_container.pack(fill='both', expand=True)
+
+        # Left Controls Panel
+        left_panel = tk.Frame(main_container, bg=PANEL_BG, bd=1, relief='solid', highlightbackground=BORDER_COLOR, highlightthickness=1, padx=14, pady=14, width=390)
+        left_panel.pack(side='left', fill='y', padx=(0, 10))
+        left_panel.pack_propagate(False)
+
+        # --- Display plane.jpg Logo Image if exists ---
+        logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plane.jpg')
+        if os.path.exists(logo_path):
+            try:
+                img = Image.open(logo_path)
+                img_resized = img.resize((180, 85))
+                self.photo_logo = ImageTk.PhotoImage(img_resized)
+                lbl_logo = tk.Label(left_panel, image=self.photo_logo, bg=PANEL_BG)
+                lbl_logo.pack(anchor='center', pady=(0, 10))
+            except Exception:
+                pass
+
+        tk.Label(left_panel, text="🎯 TARGET CONFIGURATION", font=('Segoe UI', 10, 'bold'), bg=PANEL_BG, fg=ACCENT_CYAN).pack(anchor='w', pady=(0, 8))
+
+        tk.Label(left_panel, text="Target IP / Hostname / Subnet:", font=('Segoe UI', 9), bg=PANEL_BG, fg=TEXT_MAIN).pack(anchor='w')
+        self.var_target = tk.StringVar(value="127.0.0.1")
+        ent_target = tk.Entry(left_panel, textvariable=self.var_target, font=('Consolas', 10), bg=CONSOLE_BG, fg=TEXT_MAIN, insertbackground=TEXT_MAIN, bd=1, relief='solid')
+        ent_target.pack(fill='x', pady=(2, 10))
+
+        tk.Label(left_panel, text="Port / Port Range (e.g. 80,443 or 1-1000):", font=('Segoe UI', 9), bg=PANEL_BG, fg=TEXT_MAIN).pack(anchor='w')
+        self.var_ports = tk.StringVar(value="80,443,8080,22,21,3306,5432")
+        ent_ports = tk.Entry(left_panel, textvariable=self.var_ports, font=('Consolas', 10), bg=CONSOLE_BG, fg=TEXT_MAIN, insertbackground=TEXT_MAIN, bd=1, relief='solid')
+        ent_ports.pack(fill='x', pady=(2, 10))
+
+        tk.Frame(left_panel, bg=BORDER_COLOR, height=1).pack(fill='x', pady=8)
+
+        tk.Label(left_panel, text="🛠️ SCAN PRESETS & PROFILES", font=('Segoe UI', 10, 'bold'), bg=PANEL_BG, fg=ACCENT_CYAN).pack(anchor='w', pady=(0, 8))
+
+        self.scan_presets = {
+            "⚡ Auto Comprehensive Recon (-A -sV --script default)": "-A -sV --script default",
+            "🚀 Quick Scan (-F)": "-F",
+            "🔍 Default Host Scan": "",
+            "🛡️ Service Version Detection (-sV)": "-sV",
+            "⚡ Aggressive Recon Scan (-A)": "-A",
+            "🔑 SYN Stealth Scan (-sS - root)": "-sS",
+            "🔌 TCP Connect Scan (-sT)": "-sT",
+            "📡 UDP Scan (-sU - root)": "-sU",
+            "🌐 Ping Sweep / Discovery (-sn)": "-sn",
+            "🎯 Custom Port Range Scanner (-p)": "-p {ports}",
+            "🕵️ Probe Scan (-Pn)": "-Pn",
+            "📊 Default Probe Scan (-PB)": "-PB",
+            "📋 Portlist Scanner (-PS)": "-PS",
+            "📡 ICMP Scan (-PE)": "-PE",
+            "🔄 Reverse IP Scan (-n)": "-n",
+            "🌐 IPv6 Scan (-6)": "-6",
+            "🌐 HTTP Service Enumeration (--script http-enum)": "-sV --script http-enum",
+            "🔒 Vulnerability Audit Scan (--script vuln)": "--script vuln",
+            "🩸 Heartbleed SSL Inspector": "-p 443 --script ssl-heartbleed",
+            "🎭 Custom MAC Spoofing (--spoof-mac)": "--spoof-mac {mac}",
+            "🧪 Custom Flag Command Line": "CUSTOM"
+        }
+
+        self.var_preset = tk.StringVar(value="⚡ Auto Comprehensive Recon (-A -sV --script default)")
+        cb_preset = ttk.Combobox(left_panel, textvariable=self.var_preset, values=list(self.scan_presets.keys()), state="readonly")
+        cb_preset.pack(fill='x', pady=(2, 10))
+        cb_preset.bind("<<ComboboxSelected>>", self._on_preset_change)
+
+        adv_frame = tk.Frame(left_panel, bg=PANEL_CARD, bd=1, relief='solid', padx=10, pady=10)
+        adv_frame.pack(fill='x', pady=(0, 10))
+
+        tk.Label(adv_frame, text="Timing Speed:", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=TEXT_MUTED).grid(row=0, column=0, sticky='w')
+        self.var_timing = tk.StringVar(value="-T4")
+        cb_timing = ttk.Combobox(adv_frame, textvariable=self.var_timing, values=["-T0 (Paranoid)", "-T1 (Sneaky)", "-T2 (Polite)", "-T3 (Normal)", "-T4 (Aggressive)", "-T5 (Insane)"], width=17, state="readonly")
+        cb_timing.grid(row=0, column=1, sticky='e', pady=3)
+
+        tk.Label(adv_frame, text="Verbosity:", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=TEXT_MUTED).grid(row=1, column=0, sticky='w')
+        self.var_verbosity = tk.StringVar(value="-v")
+        cb_verb = ttk.Combobox(adv_frame, textvariable=self.var_verbosity, values=["None", "-v (Verbose)", "-vv (Very Verbose)", "-vvv (Debug)"], width=17, state="readonly")
+        cb_verb.grid(row=1, column=1, sticky='e', pady=3)
+
+        tk.Label(adv_frame, text="Spoof MAC:", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=TEXT_MUTED).grid(row=2, column=0, sticky='w')
+        self.var_mac = tk.StringVar(value="0")
+        ent_mac = tk.Entry(adv_frame, textvariable=self.var_mac, font=('Consolas', 9), bg=CONSOLE_BG, fg=TEXT_MAIN, width=19, bd=1, relief='solid')
+        ent_mac.grid(row=2, column=1, sticky='e', pady=3)
+
+        # Output Format Option (Text / XML)
+        tk.Label(adv_frame, text="Save Format:", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=TEXT_MUTED).grid(row=3, column=0, sticky='w')
+        self.var_outformat = tk.StringVar(value="Standard Text (-oN)")
+        cb_outformat = ttk.Combobox(adv_frame, textvariable=self.var_outformat, values=["Standard Text (-oN)", "XML Output (-oX)", "All Formats (-oA)"], width=17, state="readonly")
+        cb_outformat.grid(row=3, column=1, sticky='e', pady=3)
+
+        tk.Label(left_panel, text="Custom Extra Flags / Options:", font=('Segoe UI', 9), bg=PANEL_BG, fg=TEXT_MAIN).pack(anchor='w')
+        self.var_custom = tk.StringVar(value="")
+        ent_custom = tk.Entry(left_panel, textvariable=self.var_custom, font=('Consolas', 9), bg=CONSOLE_BG, fg=TEXT_MAIN, insertbackground=TEXT_MAIN, bd=1, relief='solid')
+        ent_custom.pack(fill='x', pady=(2, 12))
+
+        tk.Frame(left_panel, bg=PANEL_BG).pack(fill='both', expand=True)
+
+        self.btn_run = tk.Button(left_panel, text="🚀 START AUTO SCAN", font=('Segoe UI', 11, 'bold'), bg=ACCENT_GREEN, fg='#ffffff', activebackground='#059669', activeforeground='#ffffff', bd=0, pady=10, cursor='hand2', command=self.start_scan)
+        self.btn_run.pack(fill='x', pady=(0, 6))
+
+        self.btn_stop = tk.Button(left_panel, text="⏹ STOP SCAN", font=('Segoe UI', 10, 'bold'), bg=ACCENT_RED, fg='#ffffff', activebackground='#dc2626', activeforeground='#ffffff', bd=0, pady=7, cursor='hand2', state='disabled', command=self.stop_scan)
+        self.btn_stop.pack(fill='x')
 
 
-	def misc():
-			basic = Tk()
-			basic.title("[8]Misc Options")
-			label= Label(basic,text='''
-[8]Misc Options
-Misc Options
--n Disable Reverse IP
--6 IPv6 Scan
--A Use Services OS,Version Detection,Traceroute etc (Fast Too)''').grid()
-	guid= Tk()
-	guid.title("Guide")
-	button=Button(guid,text="[1]Basic Syntax",command=basic).grid()
-	button=Button(guid,text="[2]Target Specification",command=Target).grid()
-	button=Button(guid,text="[3]Target Port",command=port).grid()
-	button=Button(guid,text="[4]Probing Options",command=probing).grid()
-	button=Button(guid,text="[5]Scan Types",command=scan).grid()
-	button=Button(guid,text="[6]Timing Options",command=timing).grid()
-	button=Button(guid,text="[7]Output Formats",command=output).grid()
-	button=Button(guid,text="[8]Misc Options",command=misc).grid()
-	guid.mainloop()
-	
-def normalipscanner():
-	def ipt():
-		
-		four=s.get()
-		three=("https://ipinfo.io/")
-		combo=(three+four)
-		two=("-LO")
-		one=("curl")
-		nmap=one,two,combo
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)
-		
-	def ips():
-		two=s.get()
-		one=("nmap")
-		nmap=one,two
-		print("your script is:" ,nmap)
-		subprocess.call(nmap)
-		
-	ip = Tk()
-	ip.title("trust yourself")
-	label=Label(ip,text="choose",bg="blue",fg="red",font=("Times", "24", "bold italic")).grid()
-	click =Button(ip,text="ip scanning",command=ips).grid()
-	click =Button(ip,text="ip Tracing",command=ipt).grid()
-	
-	ip.mainloop()
-def help():
-	help=Tk()
-	help.title("me hu na bhai, chinta mat lo' lets hace coffee")
-	label=Label(help,text= 
-	'''guys,
-if you want any kind of solution
-	or any kind 
-of help, or want to report some issue
-	please contact:+9779809642422
-or ask in our whatsapp group''').pack(side=LEFT,anchor="nw")
-	help.mainloop()
+        # Right Output Terminal Panel
+        right_panel = tk.Frame(main_container, bg=PANEL_BG, bd=1, relief='solid', highlightbackground=BORDER_COLOR, highlightthickness=1, padx=14, pady=14)
+        right_panel.pack(side='right', fill='both', expand=True)
 
-def scanner():
-	def basic():
-		pass
-	def webscanning():
-		def display_selected():
-			choice = (value_inside.get())
-			print (choice)
-			if choice == "ip scaning":
-				two=s.get()
-				one=("nmap")
-				nmap=one,two
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="version scaning":
-				three=s.get()
-				two=("-sV")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="probe scaning":
-				three=s.get()
-				two=("-sn")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="SYN Scan(root)":
-				seven=("--system-dns")
-				six=("-vvv")
-				three=s.get()
-				five=("-sT")
-				four=("-F")
-				two=("-Pn")
-				one=("nmap")
-				su=("sudo")
-				nmap=su,one,two,four,five,three,six,seven
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="TCP scan":
-				print(s.get())
-				three=s.get()
-				two=("-sT")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="UDP Scan(no-root)":
-				three=s.get()
-				four=("-ddd")
-				two=("-vvv")
-				one=("-F")
-				su=("nmap")
-				nmap=su,one,two,four,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="flag scan":
-				three=s.get()
-				two=("--scanflags")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="Frag scan":
-				three=s.get()
-				two=("-F")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)				
-			elif choice =="port range scanner":
-				four=s.get()
-				three= p.get()
-				two=("-p")
-				one=("nmap")
-				nmap=one,two,three,four
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="probe scan":
-				three=s.get()
-				two=("-Pn")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="default probe scan":
-				three=s.get()
-				two=("-PB")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="portlist scanner":
-				three=s.get()
-				two=("-PS")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="ICMP scan":
-				three=s.get()
-				two=("-PE")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="Reverse IP scan":
-				three=s.get()
-				two=("-n")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="IPv6 scan":
-				three=s.get()
-				two=("-6")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="aggressive scan(-A)":
-				three=s.get()
-				two=("-A")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="Paranoid scan":
-				three=s.get()
-				two=("-T0")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="sneaky scan":
-				three=s.get()
-				two=("-T1")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="polite scan":
-				three=s.get()
-				two=("-T2")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="normal scan":
-				three=s.get()
-				two=("-T3")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="Aggresive scan":
-				three=s.get()
-				two=("-T4")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-			elif choice =="Insane scan":
-				three=s.get()
-				two=("-T5")
-				one=("nmap")
-				nmap=one,two,three
-				print("your script is:" ,nmap)
-				subprocess.call(nmap)
-		import tkinter
-		web = tkinter.Tk()
-		web.title("Hackers love coffee...do you love??")
-		web.geometry('300x150+1000+470')
-		options_list = ['ip scaning',
-				'version scaning',
-				'probe scaning',
-				'SYN Scan(root)',
-				'TCP scan',
-				'UDP Scan(no-root)',
-				'flag scan',
-				'Frag scan',
-				'port range scanner', 
-				'probe scan', 
-				'default probe scan', 
-				'portlist scanner', 
-				'ICMP scan', 
-				'Reverse IP scan', 
-				'IPv6 scan', 
-				'aggressive scan(-A)',
-				'Paranoid scan', 
-				'sneaky scan', 
-				'polite scan',
-				'normal scan',
-				'Aggresive scan',
-				'Insane scan']
-		value_inside = tkinter.StringVar(web)
-		value_inside.set("Select an Option")
-		question_menu = tkinter.OptionMenu(web, value_inside, *options_list)
-		question_menu.pack()
-		def print_answers():
-			print("Selected Option: {}".format(value_inside.get()))
-			return None
-		submit_button = tkinter.Button(web, text='Submit', command=display_selected)		
-		submit_button.pack()
-		web.mainloop()
-	def Advanced():
-		def starth():
-			three=s.get()
-			two=("-T0")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		def starth2():
-			three=s.get()
-			two=("-6")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-			pass	
-		kt =Tk()
-		kt.title("final")
-		firewall=Button(kt,text="[1]Firewall Evasion Combinations",command=starth).grid()
-		ipv6=Button(kt,text="[2]IPv6 Scanning",command=starth2).grid()		
-		pass
-		kt.mainloop()
-	scan=Tk()
-	scan.title("choose scan types")
-	basic=Button(scan,text="Basic",command=webscanning).grid()
-	Advanced=Button(scan,text="Advanced",command=Advanced).grid()	
-	scan.mainloop()
-def webscanning():
-	def display_selected():
-		choice = (value_inside.get())
-		print (choice)
-		if choice == "ip scaning":
-			two=s.get()
-			one=("nmap")
-			nmap=one,two
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="version scaning":
-			three=s.get()
-			two=("-sV")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="probe scaning":
-			three=s.get()
-			two=("-sn")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="SYN Scan(root)":
-			seven=("--system-dns")
-			six=("-vvv")
-			three=s.get()
-			five=("-sT")
-			four=("-F")
-			two=("-Pn")
-			one=("nmap")
-			su=("sudo")
-			nmap=su,one,two,four,five,three,six,seven
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)			
-		elif choice =="TCP scan":
-			print(s.get())
-			three=s.get()
-			two=("-sT")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-			
-		elif choice =="UDP Scan(no-root)":
-			three=s.get()
-			four=("-ddd")
-			two=("-vvv")
-			one=("-F")
-			su=("nmap")
-			nmap=su,one,two,four,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="flag scan":
-			three=s.get()
-			two=("--scanflags")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="Frag scan":
-			three=s.get()
-			two=("-F")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)			
-		elif choice =="port range scanner":
-			five=s.get()
-			four=p.get()
-			two=("-p")
-			one=("nmap")
-			nmap=one,two,four,five
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="probe scan":
-			three=s.get()
-			two=("-Pn")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="default probe scan":
-			three=s.get()
-			two=("-PB")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="portlist scanner":
-			three=s.get()
-			two=("-PS")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="ICMP scan":
-			three=s.get()
-			two=("-PE")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="Reverse IP scan":
-			three=s.get()
-			two=("-n")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="IPv6 scan":
-			three=s.get()
-			two=("-6")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="aggressive scan(-A)":
-			three=s.get()
-			two=("-A")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="Paranoid scan":
-			three=s.get()
-			two=("-T0")
-			one=("nmap")
-			nmap=one,two,three
-	
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="sneaky scan":
-			three=s.get()
-			two=("-T1")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="polite scan":
-			three=s.get()
-			two=("-T2")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="normal scan":
-			three=s.get()
-			two=("-T3")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="Aggresive scan":
-			three=s.get()
-			two=("-T4")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-		elif choice =="Insane scan":
-			three=s.get()
-			two=("-T5")
-			one=("nmap")
-			nmap=one,two,three
-			print("your script is:" ,nmap)
-			subprocess.call(nmap)
-	import tkinter
-	web = tkinter.Tk()
-	web.title("I love coffee...do you love?")
-	web.geometry('300x150+1000+470')
-	options_list = ['ip scaning',
-			'version scaning',
-			'probe scaning',
-			'SYN Scan(root)',
-			'TCP scan',
-			'UDP Scan(no-root)',
-			'flag scan',
-			'Frag scan',
-			'port range scanner', 
-			'probe scan', 
-			'default probe scan', 
-			'portlist scanner', 
-			'ICMP scan', 
-			'Reverse IP scan', 
-			'IPv6 scan', 
-			'aggressive scan(-A)',
-			'Paranoid scan', 
-			'sneaky scan', 
-			'polite scan',
-			'normal scan',
-			'Aggresive scan',
-			'Insane scan']
-	value_inside = tkinter.StringVar(web)
-	value_inside.set("Select an Option")
-	question_menu = tkinter.OptionMenu(web, value_inside, *options_list)
-	question_menu.pack()
-	def print_answers():
-		print("Selected Option: {}".format(value_inside.get()))
-		return None
-	submit_button = tkinter.Button(web, text='Submit', command=display_selected)
-	
-	submit_button.pack()
+        out_header = tk.Frame(right_panel, bg=PANEL_BG)
+        out_header.pack(fill='x', pady=(0, 8))
 
-	web.mainloop()
-def macspoof():
-	def rm():
-		four=s.get()
-		three=("0")
-		two=("--spoof-mac")
-		one= ("nmap")
-		Random=one,two,three,four
-		print(Random)
-		subprocess.Popen(Random)
-	def cm():
-		four=s.get()
-		three= mac.get()
-		two=("--spoof-mac")
-		one= ("nmap")
-		Ran=one,two,three,four
-		print(Ran)
-		subprocess.Popen(Ran)
-		
-	maccc=Tk()
-	maccc.title("mac spoofing")
-	rndm=Button(maccc,text="Random mac spoofing",command=rm).grid()
-	cstm=Button(maccc,text="custom mac spoofing",command=cm).grid(row=1)
-	maccc.mainloop()
-	pass
-def install():
-	yes=("-y")
-	three=("nmap")
-	two=("install")
-	one=("apt")
-	su=("sudo")
-	install=su,one,two,three,yes
-	print(install)
-	subprocess.call(install)
-root = Tk()
-labelimage = Label(root)
-labelimage.grid(column=1,sticky="e")
-filename = 'plane.jpg'
-img = Image.open(filename)
-resized_img = img.resize((200, 150))
-root.photoimg = ImageTk.PhotoImage(resized_img)
-labelimage.configure(image=root.photoimg)
-label=Label(root,text="website or ip: ",font="default 19 bold",anchor="e").grid(row=1,column=0,sticky="w")
-global website
-s= StringVar()
-website=Entry(root,textvariable=s).grid(row=1,column=0,pady=20,sticky="e")
-label=Label(root,text="Fill port or portrange: ",font="default 19 bold",anchor="e").grid(row=1,column=1,sticky="e")
-global port
-p= StringVar()
-port=Entry(root,textvariable=p).grid(row=1,column=2,pady=20,sticky="w")
-global scantype
-st= StringVar()
-scantype=Entry(root,textvariable=st).grid(row=2,column=0,pady=20,sticky="e")
-label=Label(root,text="Fill scantype: ",font="default 19 bold",anchor="e").grid(row=2,column=0,sticky="w")
-global Verbosity
-varbo= StringVar()
-Verbosity=Entry(root,textvariable=varbo).grid(row=2,column=2,pady=20,sticky="w")
-label=Label(root,text="Fill verbosity level: ",font="default 19 bold",anchor="e").grid(row=2,column=1,sticky="e")
-global timing
-tm= StringVar()
-timing=Entry(root,textvariable=tm).grid(row=2,column=3,pady=20,sticky="e")
-label=Label(root,text="Fill Timing: ",font="default 19 bold",anchor="e").grid(row=2,column=3,sticky="w")
+        tk.Label(out_header, text="💻 TERMINAL OUTPUT / DISCOVERY RESULTS", font=('Segoe UI', 10, 'bold'), bg=PANEL_BG, fg=ACCENT_CYAN).pack(side='left')
 
-global mac
-mac= StringVar()
-macc=Entry(root,textvariable=mac).grid(row=0,column=1,pady=20,sticky="w")
-label=Label(root,text="Fill Custom Mac: ",font="default 19 bold",anchor="e").grid(row=0,column=0,sticky="e")
+        out_btn_box = tk.Frame(out_header, bg=PANEL_BG)
+        out_btn_box.pack(side='right')
 
+        btn_copy = tk.Button(out_btn_box, text="📋 Copy", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=TEXT_MAIN, activebackground=BORDER_COLOR, activeforeground=TEXT_MAIN, bd=1, relief='solid', padx=8, cursor='hand2', command=self.copy_output)
+        btn_copy.pack(side='left', padx=3)
 
+        btn_save = tk.Button(out_btn_box, text="💾 Export Log", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=ACCENT_GREEN, activebackground=BORDER_COLOR, activeforeground=TEXT_MAIN, bd=1, relief='solid', padx=8, cursor='hand2', command=self.save_output)
+        btn_save.pack(side='left', padx=3)
 
-p.set("8080")
-s.set("127.0.0.1")
-tm.set("10")
-varbo.set("-vv1,2,3,4,5")
-st.set("-sS,-sT,-sV")
-root.title("cnmap")
-root.geometry("1625x500+150+1450")
-install = Button(root,text="intall nmap",command= install,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5, row=3,column=0)
-fundamental = Button(root,text="MAC Spoofing",command=macspoof,font="default 19 bold" ,bg="blue",fg="orange").grid(padx=5,row=3,column=1)
-webscanning= Button(root,text="webscanning",command=webscanning,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=3,column=2)
-scanner= Button(root,text="scanner{basic & Advanced}",command=scanner,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=3,column=3)
-lebal = Label(root, text="......................").grid(row=4)
-lebal = Label(root, text="......................").grid(row=4,column=1)
-lebal = Label(root, text="......................").grid(row=4,column=2)
-lebal = Label(root, text="......................").grid(row=4,column=3)
-normalipscanner= Button(root,text="normal ip scanner",command=normalipscanner,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=5,column=0)
+        btn_clear = tk.Button(out_btn_box, text="🧹 Clear", font=('Segoe UI', 8, 'bold'), bg=PANEL_CARD, fg=ACCENT_AMBER, activebackground=BORDER_COLOR, activeforeground=TEXT_MAIN, bd=1, relief='solid', padx=8, cursor='hand2', command=self.clear_output)
+        btn_clear.pack(side='left', padx=3)
 
-scriptscanner= Button(root,text="script scanner {in progress}",command=scriptscanner,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=5,column=1)
-VulnerabilityScanning= Button(root,text="Vulnerability Scanning",command=VulnerabilityScanning,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=5,column=2)
-exploitVulnerability= Button(root,text="Exploit Vunerabilities[in progress]",command=ExploitingVunerabilities,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=5,column=3)
-lebal = Label(root, text="......................").grid(row=6)
-lebal = Label(root, text="......................").grid(row=6,column=1)
-lebal = Label(root, text="......................").grid(row=6,column=2)
-scriptscanner= Button(root,text="HeartBleed Scanner",command=heartbleed,font="default 19 bold" ,bg="blue",fg="yellow").grid(padx=5,row=8,column=0)
-guide= Button(root,text="Network scanning guide",command=guide,font="default 19 bold" ,bg="red",fg="yellow").grid(padx=5,row=8,column=1)
-about= Button(root,text="about",command=about,font="default 19 bold" ,bg="red",fg="yellow").grid(padx=5,row=8,column=2)
-help= Button(root,text="help",command=help,font="default 19 bold" ,bg="red",fg="yellow").grid(padx=5,row=8,column=3)
-root.mainloop()
+        self.txt_output = scrolledtext.ScrolledText(right_panel, bg=CONSOLE_BG, fg=CONSOLE_FG, insertbackground=TEXT_MAIN, font=('Consolas', 10), bd=1, relief='solid', wrap='word')
+        self.txt_output.pack(fill='both', expand=True)
+
+        self.txt_output.tag_config("CMD", foreground=ACCENT_PURPLE, font=('Consolas', 10, 'bold'))
+        self.txt_output.tag_config("SUCCESS", foreground=ACCENT_GREEN, font=('Consolas', 10, 'bold'))
+        self.txt_output.tag_config("WARNING", foreground=ACCENT_AMBER, font=('Consolas', 10))
+        self.txt_output.tag_config("ERROR", foreground=ACCENT_RED, font=('Consolas', 10, 'bold'))
+        self.txt_output.tag_config("HIGHLIGHT", foreground=ACCENT_CYAN, font=('Consolas', 10, 'bold'))
+
+        self.append_output("⚡ Welcome to CNMAP Pro v2.6!\n", "HIGHLIGHT")
+        self.append_output("Select target IP/Host and press 'START AUTO SCAN' for automatic comprehensive discovery.\n", "WARNING")
+        self.append_output("Results will stream live and automatically format below in real-time.\n\n", "WARNING")
+
+    def _build_statusbar(self):
+        status_frame = tk.Frame(self.root, bg=PANEL_BG, bd=1, relief='solid', padx=12, pady=5)
+        status_frame.pack(fill='x', side='bottom')
+
+        self.lbl_status = tk.Label(status_frame, text="Status: Ready", font=('Segoe UI', 9, 'bold'), bg=PANEL_BG, fg=ACCENT_GREEN)
+        self.lbl_status.pack(side='left')
+
+        self.lbl_timer = tk.Label(status_frame, text="Elapsed: 00:00", font=('Segoe UI', 9), bg=PANEL_BG, fg=TEXT_MUTED)
+        self.lbl_timer.pack(side='right')
+
+    def _check_nmap_installation(self):
+        if not shutil.which("nmap"):
+            self.append_output("⚠️ WARNING: 'nmap' binary was not found on this system.\n", "ERROR")
+            self.append_output("Please run 'sudo apt install nmap' in terminal to install.\n\n", "WARNING")
+            self.lbl_status.config(text="Status: Nmap missing", fg=ACCENT_RED)
+
+    def _on_preset_change(self, event=None):
+        preset = self.var_preset.get()
+        if "MAC Spoofing" in preset:
+            messagebox.showinfo("MAC Spoofing", "Specified custom MAC address in the 'Spoof MAC' field (0 for random MAC).")
+        elif "Custom Flag" in preset:
+            messagebox.showinfo("Custom Mode", "Type your custom nmap parameters into the 'Custom Extra Flags' field.")
+
+    def append_output(self, text, tag=None):
+        self.txt_output.insert(tk.END, text, tag)
+        self.txt_output.see(tk.END)
+
+    def clear_output(self):
+        self.txt_output.delete("1.0", tk.END)
+
+    def copy_output(self):
+        content = self.txt_output.get("1.0", tk.END)
+        self.root.clipboard_clear()
+        self.root.clipboard_append(content)
+        messagebox.showinfo("Copied", "Terminal output copied to clipboard!")
+
+    def save_output(self):
+        content = self.txt_output.get("1.0", tk.END)
+        if not content.strip():
+            messagebox.showwarning("Empty", "Terminal output is empty.")
+            return
+
+        file_path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text Files", "*.txt"), ("XML Files", "*.xml"), ("Log Files", "*.log"), ("All Files", "*.*")])
+        if file_path:
+            try:
+                with open(file_path, "w", encoding="utf-8") as f:
+                    f.write(content)
+                messagebox.showinfo("Saved", f"Log saved successfully to:\n{file_path}")
+            except Exception as e:
+                messagebox.showerror("Error", f"Failed to save file: {e}")
+
+    def build_nmap_command(self):
+        target = self.var_target.get().strip()
+        if not target:
+            messagebox.showerror("Input Error", "Please enter a target IP address or hostname.")
+            return None
+
+        ports = self.var_ports.get().strip()
+        timing = self.var_timing.get().split()[0]
+        verbosity = self.var_verbosity.get().split()[0]
+        if verbosity == "None": verbosity = ""
+
+        preset_key = self.var_preset.get()
+        preset_args = self.scan_presets.get(preset_key, "")
+
+        cmd = ["nmap"]
+
+        if preset_args == "CUSTOM":
+            custom_flags = self.var_custom.get().strip()
+            if custom_flags:
+                cmd.extend(custom_flags.split())
+        elif "{ports}" in preset_args:
+            if ports:
+                cmd.extend(["-p", ports])
+        elif "{mac}" in preset_args:
+            mac_val = self.var_mac.get().strip() or "0"
+            cmd.extend(["--spoof-mac", mac_val])
+        elif preset_args:
+            cmd.extend(preset_args.split())
+
+        if timing and timing not in cmd:
+            cmd.append(timing)
+        if verbosity and verbosity not in cmd:
+            cmd.append(verbosity)
+
+        custom_extra = self.var_custom.get().strip()
+        if custom_extra and preset_args != "CUSTOM":
+            cmd.extend(custom_extra.split())
+
+        cmd.append(target)
+        return cmd
+
+    def start_scan(self):
+        if self.is_scanning:
+            return
+
+        cmd = self.build_nmap_command()
+        if not cmd:
+            return
+
+        self.is_scanning = True
+        self.btn_run.config(state='disabled', bg=PANEL_CARD)
+        self.btn_stop.config(state='normal', bg=ACCENT_RED)
+        self.lbl_status.config(text=f"Status: Scanning {self.var_target.get()}...", fg=ACCENT_AMBER)
+        self.scan_start_time = time.time()
+
+        cmd_str = " ".join(cmd)
+        self.append_output(f"\n[+] Executing Auto Scan Command: {cmd_str}\n", "CMD")
+        self.append_output("--------------------------------------------------\n", "CMD")
+
+        self.scan_thread = threading.Thread(target=self._run_scan_thread, args=(cmd,), daemon=True)
+        self.scan_thread.start()
+
+        self.timer_thread = threading.Thread(target=self._update_timer, daemon=True)
+        self.timer_thread.start()
+
+    def _run_scan_thread(self, cmd):
+        try:
+            self.current_process = subprocess.Popen(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                bufsize=1
+            )
+
+            for line in iter(self.current_process.stdout.readline, ''):
+                if not line:
+                    break
+                tag = None
+                if "open" in line.lower():
+                    tag = "SUCCESS"
+                elif "closed" in line.lower() or "filtered" in line.lower():
+                    tag = "WARNING"
+                elif "error" in line.lower() or "failed" in line.lower():
+                    tag = "ERROR"
+                elif "nmap scan report" in line.lower():
+                    tag = "HIGHLIGHT"
+
+                self.root.after(0, self.append_output, line, tag)
+
+            self.current_process.stdout.close()
+            self.current_process.wait()
+
+            return_code = self.current_process.returncode
+            if return_code == 0:
+                self.root.after(0, self.append_output, "\n[✔] Auto Comprehensive Scan Completed Successfully!\n", "SUCCESS")
+                self.root.after(0, self.lbl_status.config, {"text": "Status: Scan Finished", "fg": ACCENT_GREEN})
+            else:
+                self.root.after(0, self.append_output, f"\n[!] Scan terminated or exited with code {return_code}\n", "WARNING")
+                self.root.after(0, self.lbl_status.config, {"text": "Status: Idle", "fg": TEXT_MUTED})
+
+        except Exception as e:
+            self.root.after(0, self.append_output, f"\n[❌] Execution Error: {e}\n", "ERROR")
+            self.root.after(0, self.lbl_status.config, {"text": "Status: Error", "fg": ACCENT_RED})
+
+        finally:
+            self.is_scanning = False
+            self.current_process = None
+            self.root.after(0, self.btn_run.config, {"state": "normal", "bg": ACCENT_GREEN})
+            self.root.after(0, self.btn_stop.config, {"state": "disabled", "bg": PANEL_CARD})
+
+    def _update_timer(self):
+        while self.is_scanning:
+            if self.scan_start_time:
+                elapsed = int(time.time() - self.scan_start_time)
+                mins, secs = divmod(elapsed, 60)
+                time_str = f"Elapsed: {mins:02d}:{secs:02d}"
+                self.root.after(0, self.lbl_timer.config, {"text": time_str})
+            time.sleep(1)
+
+    def stop_scan(self):
+        if self.current_process and self.is_scanning:
+            try:
+                self.current_process.terminate()
+                self.append_output("\n[!] Stopping scan process requested by user...\n", "ERROR")
+            except Exception as e:
+                self.append_output(f"\n[!] Error stopping process: {e}\n", "ERROR")
+
+    def show_guide(self):
+        guide_win = tk.Toplevel(self.root)
+        guide_win.title("📖 Network Scanning Guide & Cheatsheet")
+        guide_win.geometry("700x540")
+        guide_win.configure(bg=DARK_BG)
+
+        txt = scrolledtext.ScrolledText(guide_win, bg=CONSOLE_BG, fg=TEXT_MAIN, font=('Consolas', 10), padx=12, pady=12)
+        txt.pack(fill='both', expand=True)
+
+        guide_content = """
+=====================================================
+⚡ CNMAP PRO v2.6 - NETWORK SCANNING CHEATSHEET
+=====================================================
+
+1. BASIC SCAN TYPES:
+   • Default Scan: nmap <target>
+     Scans top 1,000 common TCP ports.
+   • Quick Scan (-F): nmap -F <target>
+     Fast scan of top 100 ports.
+   • Port Range (-p): nmap -p 1-65535 <target>
+     Scans specified custom ports.
+
+2. HOST DISCOVERY & RECON:
+   • Ping Sweep (-sn): nmap -sn 192.168.1.0/24
+     Discovers live hosts without port scanning.
+   • No Ping (-Pn): nmap -Pn <target>
+     Treats all hosts as online (bypasses ICMP block).
+
+3. SERVICE & OS DETECTION:
+   • Service Version (-sV): nmap -sV <target>
+     Detects software names and exact versions on open ports.
+   • Aggressive Scan (-A): nmap -A <target>
+     Enables OS detection, version detection, script scanning, and traceroute.
+
+4. ADVANCED TECHNIQUES:
+   • SYN Stealth Scan (-sS): nmap -sS <target> (Requires Root/Sudo)
+     Half-open stealth scan.
+   • MAC Spoofing (--spoof-mac): nmap --spoof-mac 0 <target>
+     Spoofs MAC address to test filter rules.
+   • Vulnerability Audit: nmap --script vuln <target>
+     Checks target for known CVE vulnerabilities.
+   • HTTP Enumeration: nmap -sV --script http-enum <target>
+     Discovers HTTP directories and web services.
+
+5. TIMING OPTIMIZATION:
+   • -T0 (Paranoid) / -T1 (Sneaky): Slow for IDS evasion.
+   • -T4 (Aggressive): Recommended for fast reliable networks.
+   • -T5 (Insane): Extremely aggressive, may drop packets on poor links.
+"""
+        txt.insert(tk.END, guide_content)
+        txt.config(state='disabled')
+
+    def show_about(self):
+        about_text = """⚡ CNMAP Pro v2.6
+-----------------------------------------
+Original Developer: Nepalese-Noob
+GUI & Backend Redesign: Advanced AI Pair Programming
+
+CNMAP is a powerful graphical interface for Nmap, designed to perform quick, reliable network discovery, port scanning, and service reconnaissance.
+
+Features:
+• Real-time streaming output terminal window
+• Non-blocking multi-threaded scanning architecture
+• Presets for host discovery, port range, OS detection & NSE scripts
+• Output export to text/log file
+• MAC Spoofing & Custom Command Line Support
+"""
+        messagebox.showinfo("About CNMAP Pro", about_text)
+
+def main():
+    root = tk.Tk()
+    app = CNMAPApp(root)
+    root.mainloop()
+
+if __name__ == "__main__":
+    main()
